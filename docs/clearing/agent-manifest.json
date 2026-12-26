@@ -1,0 +1,57 @@
+{
+  "brand": "Terms Check",
+  "networks": [
+    {
+      "name": "terms_check",
+      "front_man": "terms_editor",
+      "hocon": "./terms_check.network.json",
+      "description": "Review what a posted amount can establish using only category, public status and overlap information.",
+      "tags": [
+        "open-source",
+        "contributions"
+      ],
+      "sample_queries": [
+        "What evidence is still missing for a shared prize pool?",
+        "A project lists a reward and has an existing patch. What should I verify?",
+        "Can an open proposal count as a payout?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "No onward connections."
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "terms_check",
+        "front_man": "terms_editor",
+        "aliases": [
+          "terms_check",
+          "terms_editor"
+        ],
+        "url": "terms_check"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  }
+}

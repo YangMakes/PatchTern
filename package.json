@@ -1,0 +1,16 @@
+{
+  "name": "patchtern",
+  "version": "0.1.0",
+  "description": "A read-only contribution desk for GitHub bounties, reviews and contest threads.",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "desk": "node sprite/desk.mjs",
+    "serve": "node qa/serve.mjs"
+  }
+}

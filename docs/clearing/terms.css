@@ -1,0 +1,140 @@
+.review,
+.bar {
+  max-width: 1140px;
+}
+.review .intro {
+  padding-top: clamp(26px, 5vw, 60px);
+}
+.deck {
+  font: 1.16rem/1.6 var(--serif);
+  margin-top: 13px;
+  color: var(--muted);
+}
+.sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.sides > section {
+  min-width: 0;
+  padding: clamp(20px, 2.3vw, 34px);
+}
+.sides h2 {
+  font-size: 1.8rem;
+}
+.sides p:not(.eyebrow),
+.sides li,
+.fine {
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: 0.97rem;
+}
+.sides p:not(.eyebrow) {
+  margin: 10px 0 18px;
+}
+.sides label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.sides select {
+  display: block;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  margin-top: 6px;
+  padding: 12px 11px;
+  width: 100%;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 0.97rem;
+  text-overflow: ellipsis;
+}
+#result {
+  margin-top: 23px;
+  border-top: 1px dashed #b9c8bd;
+  padding: 22px 0 5px;
+}
+#result h3 {
+  font: normal clamp(1.58rem, 2.5vw, 2rem)/1.17 var(--serif);
+  margin: 10px 0 0;
+  letter-spacing: -0.032em;
+}
+#kind {
+  color: var(--red);
+  white-space: normal;
+}
+#reasons {
+  padding: 0 0 0 1.2em;
+}
+#reasons li {
+  margin: 8px 0;
+}
+#reasons li::marker {
+  color: var(--green);
+}
+#evidence.text-btn {
+  display: inline-flex;
+  font-size: 0.93rem;
+  border: 0;
+  margin: 7px 0;
+  padding: 0;
+  text-decoration: underline;
+}
+.packet .eyebrow {
+  margin-bottom: 5px;
+}
+#snippet {
+  background: #143f3c;
+  color: #dbf2e6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 0.87rem/1.75 var(--mono);
+  border-radius: 12px;
+  padding: 17px;
+}
+.copy,
+.resources {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 0.86rem;
+  margin: 13px 0 19px;
+}
+.resources {
+  font-size: 0.93rem;
+  margin-bottom: 0;
+}
+#status-copy {
+  color: var(--muted);
+}
+.fine {
+  text-align: center;
+  margin: 25px auto;
+}
+@media (max-width: 845px) {
+  .sides {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .review,
+  .bar {
+    max-width: 675px;
+  }
+}
+@media (max-width: 410px) {
+  .bar .brand {
+    font-size: 1.36rem;
+    gap: 6px;
+  }
+  .bar .brand img {
+    width: 30px;
+    height: 30px;
+  }
+  .bar .outlined {
+    padding: 9px;
+    font-size: 0.82rem;
+  }
+  .bar {
+    gap: 5px;
+  }
+}

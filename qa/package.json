@@ -1,0 +1,14 @@
+{
+  "name": "patchtern-view-checks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test *.test.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "27.4.0"
+  },
+  "engines": {
+    "node": ">=22.15"
+  }
+}

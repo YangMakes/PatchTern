@@ -1,0 +1,12 @@
+PatchTern
+
+The browser runtime in docs/runtime is an unmodified copy of
+skills/agentify-website/runtime from Cognizant AI Labs' agentic-web project.
+https://github.com/cognizant-ai-labs/agentic-web/tree/3655714f0182f834c561b78ba012a9c604b569c1/skills/agentify-website/runtime
+
+It includes browser runtime code derived from nsdeploy. The upstream project
+records its changes in docs/runtime/README.md. See docs/runtime/LICENSE.txt
+and notices retained in the supplied source and bundled components.
+
+The dated public contribution observations in docs/sample.json contain
+references to third-party GitHub projects. Their names identify the sources.

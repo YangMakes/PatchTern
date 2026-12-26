@@ -1,0 +1,73 @@
+{
+  "brand": "PatchTern",
+  "networks": [
+    {
+      "name": "patchtern",
+      "front_man": "inbox_editor",
+      "hocon": "./patchtern.network.json",
+      "description": "Prioritize your public GitHub contributions, distinguish advertised rewards from payments and check which discussions need a reply.",
+      "tags": [
+        "open-source",
+        "contributions"
+      ],
+      "sample_queries": [
+        "What should I check first?",
+        "How many comments were filtered?",
+        "Which listings have other patches?",
+        "Which figures are proposals or shared pools?",
+        "Where is my submission?",
+        "Ask Terms Check for a second opinion about the selected listing."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://cdn.jsdelivr.net"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Ask for each Terms Check handoff."
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "patchtern",
+        "front_man": "inbox_editor",
+        "aliases": [
+          "patchtern",
+          "inbox_editor"
+        ],
+        "url": "patchtern"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "read_inbox",
+      "inspect_thread",
+      "compare_terms",
+      "read_coverage",
+      "check_overlap"
+    ]
+  }
+}

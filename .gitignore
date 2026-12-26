@@ -1,0 +1,10 @@
+private/
+node_modules/
+*.db*
+*.local.*
+.DS_Store
+*.log
+.venv/
+dist/
+__pycache__/
+*.pyc

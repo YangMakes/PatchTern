@@ -1,0 +1,192 @@
+{
+  "format": "patchtern/1",
+  "items": [
+    {
+      "ref": "IvorySQL/IvorySQL#4611",
+      "kind": "pr",
+      "title": "Case-insensitive CHAR lookups can miss rows",
+      "state": "open",
+      "assignment": "none",
+      "mine": true,
+      "contest": false,
+      "offer": null,
+      "requiresClaim": false,
+      "cancelled": false,
+      "submitted": false,
+      "comments": 1,
+      "read": 1,
+      "quiet": 1,
+      "partial": [],
+      "signals": [
+        {
+          "kind": "inline",
+          "by": "bot",
+          "anchor": "line-5061325466",
+          "at": "2026-12-26T15:25:03Z"
+        }
+      ],
+      "observedAt": "2026-12-26T19:23:30.630Z"
+    },
+    {
+      "ref": "HiveForensics-AI/knolo-core#294",
+      "kind": "issue",
+      "title": "Open source challenge · five prizes",
+      "state": "open",
+      "assignment": "none",
+      "mine": false,
+      "contest": true,
+      "offer": {
+        "currency": "USD",
+        "cents": 100000,
+        "type": "pool",
+        "anchor": "body"
+      },
+      "requiresClaim": false,
+      "cancelled": false,
+      "submitted": true,
+      "comments": 606,
+      "read": 606,
+      "quiet": 605,
+      "partial": [],
+      "signals": [
+        {
+          "kind": "entry",
+          "by": "self",
+          "anchor": "comment-8090933672",
+          "at": "2026-12-26T10:36:26Z"
+        }
+      ],
+      "observedAt": "2026-12-26T19:23:35.274Z"
+    },
+    {
+      "ref": "agentic-os-org/ANOLISA#16757",
+      "kind": "pr",
+      "title": "Align wide characters in text reports",
+      "state": "open",
+      "assignment": "none",
+      "mine": true,
+      "contest": false,
+      "offer": null,
+      "requiresClaim": false,
+      "cancelled": false,
+      "submitted": false,
+      "comments": 0,
+      "read": 0,
+      "quiet": 0,
+      "partial": [],
+      "signals": [],
+      "observedAt": "2026-12-26T19:23:45.373Z"
+    },
+    {
+      "ref": "parse-community/parse-server#9086",
+      "kind": "issue",
+      "title": "Run queries through the live client",
+      "state": "open",
+      "assignment": "none",
+      "mine": false,
+      "contest": false,
+      "offer": {
+        "currency": "USD",
+        "cents": 50000,
+        "type": "listed",
+        "anchor": "body"
+      },
+      "requiresClaim": false,
+      "cancelled": false,
+      "submitted": false,
+      "comments": 13,
+      "read": 13,
+      "quiet": 13,
+      "partial": [],
+      "signals": [
+        {
+          "kind": "candidate",
+          "by": "other",
+          "anchor": "candidate-10470",
+          "at": "2026-05-20T03:48:41Z"
+        }
+      ],
+      "observedAt": "2026-12-26T19:23:49.115Z"
+    },
+    {
+      "ref": "firecrawl/firecrawl#6688",
+      "kind": "issue",
+      "title": "Resumable documentation crawler",
+      "state": "open",
+      "assignment": "none",
+      "mine": false,
+      "contest": false,
+      "offer": {
+        "currency": "USD",
+        "cents": 10000,
+        "type": "proposal",
+        "anchor": "body"
+      },
+      "requiresClaim": false,
+      "cancelled": false,
+      "submitted": false,
+      "comments": 3,
+      "read": 3,
+      "quiet": 3,
+      "partial": [],
+      "signals": [
+        {
+          "kind": "candidate",
+          "by": "other",
+          "anchor": "candidate-6692",
+          "at": "2026-12-26T18:13:23Z"
+        },
+        {
+          "kind": "candidate",
+          "by": "other",
+          "anchor": "candidate-6689",
+          "at": "2026-12-26T17:54:36Z"
+        }
+      ],
+      "observedAt": "2026-12-26T19:23:57.146Z"
+    },
+    {
+      "ref": "SalamLang/Salam#1713",
+      "kind": "issue",
+      "title": "Build an app in Salam",
+      "state": "open",
+      "assignment": "none",
+      "mine": false,
+      "contest": false,
+      "offer": {
+        "currency": "AUD",
+        "cents": 500,
+        "type": "listed",
+        "anchor": "body"
+      },
+      "requiresClaim": false,
+      "cancelled": false,
+      "submitted": false,
+      "comments": 42,
+      "read": 42,
+      "quiet": 42,
+      "partial": [],
+      "signals": [],
+      "observedAt": "2026-12-26T19:24:07.641Z"
+    },
+    {
+      "ref": "CloudWise-OpenSource/FlyFishComponents#7",
+      "kind": "issue",
+      "title": "Community visualization component rewards",
+      "state": "closed",
+      "assignment": "none",
+      "mine": false,
+      "contest": false,
+      "offer": null,
+      "requiresClaim": false,
+      "cancelled": false,
+      "submitted": false,
+      "comments": 9,
+      "read": 9,
+      "quiet": 9,
+      "partial": [],
+      "signals": [],
+      "observedAt": "2026-12-26T19:24:13.008Z"
+    }
+  ]
+}

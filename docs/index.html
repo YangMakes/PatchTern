@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f6f4ed" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self' https://api.github.com https://cdn.jsdelivr.net https://api.otari.ai https://openrouter.ai; img-src 'self' data:; form-action 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'; worker-src 'none'"
+    />
+    <title>PatchTern · A quieter inbox for open source work</title>
+    <meta
+      name="description"
+      content="Read a public GitHub thread, follow review feedback and check the source of an advertised bounty. Nothing is posted."
+    />
+    <link rel="icon" href="tern.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="desk.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to the inbox</a>
+    <header>
+      <div class="shell bar">
+        <a class="brand" href="./"><img src="tern.svg" alt="" width="38" height="38" />PatchTern</a>
+        <span class="tagline">Public contribution desk</span>
+        <nav aria-label="Workspace">
+          <button id="about" class="plain">How it works</button>
+          <button id="files" class="outlined"><i data-icon="tray"></i> Reports</button>
+          <button id="new" class="solid">
+            <i data-icon="plus"></i> Scan <span class="optional">a thread</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="shell" id="desk">
+      <section class="intro" aria-labelledby="title">
+        <div>
+          <p class="eyebrow">
+            <span class="signal"></span><span id="edition">Opening example</span
+            ><span class="dot">·</span><span id="date">Local time</span>
+          </p>
+          <h1 id="title">Your inbox</h1>
+        </div>
+        <div class="stats">
+          <button id="urgent" title="Show items that need attention">
+            <b id="n-attention">–</b><span>Need a look</span>
+          </button>
+          <button id="hushed" title="See what was filtered">
+            <b id="n-filtered">–</b><span>Filtered</span>
+          </button>
+          <button id="taken" title="See possible overlapping contributions">
+            <b id="n-overlap">–</b><span>Overlaps</span>
+          </button>
+        </div>
+      </section>
+      <div id="status" role="status" hidden></div>
+      <div class="workspace">
+        <section class="mail panel" aria-labelledby="inbox-title">
+          <div class="mail-head">
+            <h2 id="inbox-title">Threads <small id="n-threads"></small></h2>
+            <label class="search"
+              ><i data-icon="search"></i
+              ><input
+                type="search"
+                id="find"
+                placeholder="Find a thread"
+                aria-label="Filter by title, number or repository"
+            /></label>
+          </div>
+          <div id="filters" role="group" aria-label="Filter by action"></div>
+          <ul id="letters"></ul>
+          <div class="endline">
+            <i data-icon="shield"></i><span>Read only. No subscriptions changed.</span>
+          </div>
+        </section>
+        <div class="right">
+          <section
+            id="proof"
+            class="panel letter"
+            aria-label="Selected thread"
+            tabindex="-1"
+            aria-live="polite"
+          ></section>
+          <section class="panel copilot" id="assistant" aria-labelledby="agent-title">
+            <div class="agent-top">
+              <h2 id="agent-title"><i data-icon="spark"></i> Ask PatchTern</h2>
+              <button class="text-btn" id="settings" aria-controls="config">
+                <span id="mode">Local</span> <i data-icon="gear"></i
+                ><span class="sr">AI model settings</span>
+              </button>
+            </div>
+            <div id="chat" role="log" aria-live="polite" aria-label="Desk conversation"></div>
+            <div id="starters" class="chips"></div>
+            <form id="ask">
+              <textarea
+                data-agent-check="input"
+                id="query"
+                rows="1"
+                aria-label="Ask about your loaded threads"
+                maxlength="700"
+                placeholder="Ask about these threads…"
+                required
+              ></textarea>
+              <button data-agent-check="send" id="send" class="send" aria-label="Send question">
+                <i data-icon="arrow"></i>
+              </button>
+            </form>
+            <div class="agent-foot">
+              <span id="privacy">Local answers · No API key needed</span
+              ><button class="text-btn" id="clear">Clear chat</button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <noscript>Enable JavaScript to analyze a public report in this browser.</noscript>
+      <footer>
+        <span>Amounts are public claims. No payment verified.</span>
+        <div>
+          <a href="clearing/">Terms Check</a>
+          <a href="agent-manifest.json">Agent manifest</a>
+          <a href="https://github.com/YangMakes/PatchTern" target="_blank" rel="noreferrer"
+            >Source <i data-icon="external"></i
+          ></a>
+        </div>
+      </footer>
+    </main>
+    <dialog id="scan" aria-labelledby="scan-title">
+      <form id="scan-form">
+        <div class="dialog-head">
+          <h2 id="scan-title">Scan a public thread</h2>
+          <button type="button" data-dismiss aria-label="Close"><i data-icon="close"></i></button>
+        </div>
+        <p>
+          Read a public GitHub issue or pull request. Starting a live desk replaces the example. The
+          public repository and thread number go to GitHub. Your handle stays here.
+        </p>
+        <label
+          >GitHub URL or reference<input
+            id="ref"
+            required
+            maxlength="280"
+            autocomplete="off"
+            placeholder="owner/repo#123"
+        /></label>
+        <label
+          >Your GitHub handle<input
+            id="who"
+            required
+            maxlength="40"
+            autocomplete="off"
+            placeholder="@yourname"
+        /></label>
+        <p class="small">
+          We check up to eight pages per feed. Large threads and access limits can leave gaps. Scans run
+          only when requested.
+        </p>
+        <p class="notice" id="scan-feedback" role="status"></p>
+        <div class="dialog-buttons">
+          <button type="button" class="outlined" data-dismiss>Cancel</button
+          ><button class="solid" id="begin">Read from GitHub</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="reports" aria-labelledby="report-title">
+      <div class="dialog-head">
+        <h2 id="report-title">Reports</h2>
+        <button data-dismiss aria-label="Close"><i data-icon="close"></i></button>
+      </div>
+      <p>
+        Keep a copy before closing this tab. Reports include public references, titles, timestamps,
+        counts and evidence links. They omit your handle and comment bodies. Linked pages can identify
+        authors.
+      </p>
+      <div class="report-grid">
+        <button class="outlined" id="save"><i data-icon="save"></i> Export JSON</button
+        ><button class="outlined" id="open"><i data-icon="tray"></i> Import JSON</button>
+      </div>
+      <input type="file" id="packet" accept="application/json,.json" hidden />
+      <p class="small">
+        Import replaces the current desk. An imported snapshot only shows what its creator recorded.
+        Recheck source links before relying on it.
+      </p>
+      <p class="notice" id="file-feedback" role="alert"></p>
+      <div class="dialog-buttons">
+        <button id="reset" class="text-btn">Load the public example</button
+        ><button class="solid" data-dismiss>Done</button>
+      </div>
+    </dialog>
+    <dialog id="config" aria-labelledby="settings-title">
+      <form id="model-form">
+        <div class="dialog-head">
+          <h2 id="settings-title">AI model settings</h2>
+          <button type="button" data-dismiss aria-label="Close"><i data-icon="close"></i></button>
+        </div>
+        <p>
+          The local desk works without a key. For optional model advice, choose a provider and enter
+          your own key. Model usage can cost money.
+        </p>
+        <label
+          >Provider<select id="provider">
+            <option value="https://api.otari.ai/api/v1">Otari · api.otari.ai</option>
+            <option value="https://openrouter.ai/api/v1">OpenRouter · openrouter.ai</option>
+          </select></label
+        >
+        <label
+          >Model<input
+            id="model"
+            required
+            maxlength="150"
+            value="alibaba/qwen3.8-flash"
+            spellcheck="false"
+            autocomplete="off"
+        /></label>
+        <label
+          >API key<input
+            data-agent-check="key"
+            id="key"
+            type="password"
+            maxlength="4096"
+            autocomplete="off"
+            required
+            placeholder="Only for this tab"
+        /></label>
+        <p class="small">
+          After you apply, each question can trigger several model calls. The provider receives the
+          prompt and public evidence summaries, including references. Your key goes only to that
+          provider. It stays in memory until disconnected or reloaded. No model call is needed to scan.
+        </p>
+        <p class="notice" id="config-feedback" role="alert"></p>
+        <div class="dialog-buttons">
+          <button class="outlined" type="button" id="offline">Use local mode</button
+          ><button data-agent-check="key-save" class="solid">Apply</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="consent" aria-labelledby="peer-title">
+      <div class="dialog-head">
+        <h2 id="peer-title">Ask Terms Check?</h2>
+        <button data-dismiss aria-label="Close"><i data-icon="close"></i></button>
+      </div>
+      <p>
+        Load a second open network from <strong>https://cdn.jsdelivr.net</strong> to review the award
+        conditions. The host sees a request for public files. Its instructions run here using your
+        current model provider, which may charge for additional calls.
+      </p>
+      <h3>Proposed handoff</h3>
+      <pre id="handoff"></pre>
+      <p class="small">
+        Review the full request above. The peer receives no chat history, account credentials or private
+        fields. You can decline and still use the desk.
+      </p>
+      <div class="dialog-buttons">
+        <button id="deny" data-dismiss class="outlined">Decline</button
+        ><button id="allow" class="solid">Allow once</button>
+      </div>
+    </dialog>
+    <dialog id="guide" aria-labelledby="guide-title">
+      <div class="dialog-head">
+        <h2 id="guide-title">Read the evidence</h2>
+        <button data-dismiss aria-label="Close"><i data-icon="close"></i></button>
+      </div>
+      <h3>Start with a public record</h3>
+      <p>
+        Try the seven dated examples or scan a public GitHub URL. Examples use public events with
+        shortened titles. A scan only reads. It never posts a claim or changes email settings.
+      </p>
+      <h3>Check the exceptions</h3>
+      <p>
+        Inline reviews and project replies rise to the top. “Filtered” counts discussion comments left
+        out of the action list, including ordinary bot chatter. It does not mean deleted. Older reviews
+        may already be resolved. Mentions, quotes and links can be missed.
+      </p>
+      <h3>Verify the money</h3>
+      <p>
+        Listings can change. A label or a statement from a project member can suggest terms, but only
+        the program can confirm funding, eligibility and payment. A prize pool can have many winners.
+      </p>
+      <h3>Choose how to ask</h3>
+      <p>
+        Local questions use a small bilingual intent classifier. With a model enabled, two agents can
+        call read-only tools and ask for a separate terms review. An independent evidence panel stays
+        visible. Treat generated advice as unverified.
+      </p>
+      <div class="dialog-buttons">
+        <a href="https://github.com/YangMakes/PatchTern#readme" target="_blank" rel="noreferrer"
+          >Read the method ↗</a
+        ><button class="solid" data-dismiss>Got it</button>
+      </div>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f6f4ed" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self'; img-src 'self' data:; form-action 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'; worker-src 'none'"
+    />
+    <title>Terms Check · What does a bounty listing prove?</title>
+    <meta
+      name="description"
+      content="Compare anonymized examples of contributions and see what needs to be verified before relying on a reward."
+    />
+    <link rel="icon" href="../tern.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../desk.css" />
+    <link rel="stylesheet" href="./terms.css" />
+    <script type="module" src="./terms.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <a class="brand" href="../"><img src="../tern.svg" alt="" width="38" height="38" />PatchTern</a>
+        <span class="tagline">Award evidence</span>
+        <nav aria-label="Workspace"><a href="../" class="outlined">Back to inbox</a></nav>
+      </div>
+    </header>
+    <main class="shell review">
+      <section class="intro">
+        <div>
+          <p class="eyebrow"><span class="signal"></span>Inspection guide</p>
+          <h1>Terms Check</h1>
+          <p class="deck">
+            See what a project has promised, what remains open, and which facts a second opinion can
+            use.
+          </p>
+        </div>
+      </section>
+      <div class="sides">
+        <section class="panel checks">
+          <h2>Choose a case</h2>
+          <p>Try a dated example from the public inbox. These checks run locally.</p>
+          <label
+            >Example<select id="example" disabled>
+              <option>Loading cases…</option>
+            </select></label
+          >
+          <div id="result" aria-live="polite">
+            <p id="kind" class="eyebrow"></p>
+            <h3 id="verdict">Inspecting the listing</h3>
+            <p id="action"></p>
+            <ul id="reasons"></ul>
+          </div>
+          <a id="evidence" class="text-btn" target="_blank" rel="noreferrer" hidden
+            >Open source evidence ↗</a
+          >
+        </section>
+        <section class="panel packet">
+          <p class="eyebrow">Peer network</p>
+          <h2>What gets shared?</h2>
+          <p>
+            From the inbox, open <b>See evidence</b> and request a second opinion. The model must
+            reproduce these six facts before you can approve a handoff.
+          </p>
+          <pre id="snippet" tabindex="0" aria-label="Proposed categories"></pre>
+          <div class="copy">
+            <button class="outlined" id="copy" disabled>Copy JSON</button
+            ><span role="status" id="status-copy"></span>
+          </div>
+          <p>
+            The runtime loads the network definition from a separate public host after approval. The
+            host sees file requests. The model provider you chose processes the review. Its normal
+            charges can apply.
+          </p>
+          <div class="resources">
+            <a href="agent-manifest.json">Manifest</a><a href="terms_check.network.json">Network</a
+            ><a href="links.json">Links</a
+            ><a id="pinned" rel="noreferrer" target="_blank">Pinned copy ↗</a>
+          </div>
+        </section>
+      </div>
+      <p class="fine">
+        No payment information is collected. Confirm eligibility with the organizer and check any
+        transfer independently.
+      </p>
+      <noscript
+        >Enable JavaScript to compare examples. The network definition is also available as
+        JSON.</noscript
+      >
+      <footer>
+        <span>Read-only public example</span>
+        <div>
+          <a href="../">PatchTern inbox</a
+          ><a href="https://github.com/YangMakes/PatchTern" target="_blank" rel="noreferrer"
+            >Source ↗</a
+          >
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>

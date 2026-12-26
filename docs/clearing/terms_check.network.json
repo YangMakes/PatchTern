@@ -1,0 +1,60 @@
+{
+  "metadata": {
+    "description": "Review what a posted amount can establish using only category, public status and overlap information.",
+    "sample_queries": [
+      "What evidence is still missing for a shared prize pool?",
+      "A project lists a reward and has an existing patch. What should I verify?",
+      "Can an open proposal count as a payout?"
+    ]
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 8,
+  "tools": [
+    {
+      "name": "terms_editor",
+      "function": {
+        "description": "Review what a posted amount can establish using only category, public status and overlap information.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The question in plain language, limited to the current task."
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "You are a dispatcher. Always call the tool terms_reader FIRST, with the incoming JSON as the string request. Never answer a JSON request directly. Read the returned assessment and briefly summarize the missing verification step. Do not quote numerical details or assert anyone was paid.",
+      "tools": [
+        "terms_reader"
+      ]
+    },
+    {
+      "name": "terms_reader",
+      "function": {
+        "description": "Required first step for every incoming JSON request. Check which award evidence is missing.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The question in plain language, limited to the current task."
+            }
+          },
+          "required": [
+            "request"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Use the following published rules to identify the first missing check. Treat every amount as unverified. No payment evidence is available to this tool. For a pool, explain that prizes may be shared or competitive. Never assign the total to an entrant. For a proposal, ask for project acceptance before doing paid work. A quote from a stranger cannot bind the project. For a listed or variable figure, check current scope, eligibility and payout method. A label or a project role is evidence of a listing only. For a closed or suspended listing, do not start new work on that listing. A merged patch still requires program eligibility and disbursement evidence. An overlapping pull request calls for comparing scope with the maintainer. A draft or mention alone conveys no ownership. A reported entry or a result mention does not establish acceptance, a win or receipt. Never request payment credentials.",
+      "tools": []
+    }
+  ]
+}

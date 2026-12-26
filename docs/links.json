@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "patchtern": {
+      "terms_check": "https://cdn.jsdelivr.net/gh/YangMakes/PatchTern@terms-v1/docs/clearing/terms_check"
+    }
+  }
+}
