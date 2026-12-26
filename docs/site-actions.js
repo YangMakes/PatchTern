@@ -28,6 +28,7 @@ const summary = (row) => {
     action: b.headline,
     stage: b.bucket,
     quote: b.money,
+    programNotice: b.program?.url,
     url: b.source,
     partial: !!row.partial.length,
   }
@@ -61,6 +62,7 @@ export const definitions = [
       amounts: subset(desk, 'money').map((row) => ({
         ref: row.ref,
         quote: brief(row).money,
+        programNotice: brief(row).program?.url,
         state: row.state,
         origin: source(row.ref, row.kind, row.offer?.anchor),
       })),

@@ -1,3 +1,4 @@
+import { advisory } from './program.js'
 import { amountText, source } from './references.js'
 import { SIGNAL, STREAM } from './import.js'
 
@@ -98,6 +99,18 @@ export function classify(row) {
         : 'A review concerns your work.') +
         ' The public feed does not prove whether the thread is resolved.',
       f.review,
+    )
+  const policy = advisory(row)
+  if (policy)
+    return result(
+      'hold',
+      14,
+      'Check the funding pause',
+      'Check the current program page for an explicit reopening before starting work.',
+      'A separate project notice reported a suspension when checked on ' +
+        policy.observed +
+        '. The issue can still display a price.',
+      f.work || f.stopped,
     )
   if (row.cancelled)
     return result(
@@ -230,13 +243,17 @@ export function classify(row) {
 export function brief(row) {
   const action = classify(row)
   const offer = row.offer
-  const money = offer ? OFFER[offer.type] + ' · ' + amountText(offer) : 'No quoted amount'
+  const program = advisory(row)
+  const money = offer
+    ? OFFER[offer.type] + ' · ' + amountText(offer) + (program ? ' · recheck suspension' : '')
+    : 'No quoted amount'
   return {
     ref: row.ref,
     state: row.state,
     kind: row.kind,
     mine: row.mine,
     ...action,
+    ...(program ? { program } : {}),
     money,
     quoteType: offer?.type || 'unknown',
     payment: 'unverified',

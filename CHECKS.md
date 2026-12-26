@@ -9,13 +9,15 @@ The dated example was captured from public GitHub records on 26 December 2026 UT
 | [Database patch](https://github.com/IvorySQL/IvorySQL/pull/4611#discussion_r5061325466) | 1 | 1 | Review on a code line, outside the discussion count |
 | [Open challenge](https://github.com/HiveForensics-AI/knolo-core/issues/294#issuecomment-8090933672) | 606 | 605 | One detected entry in a shared pool |
 | [Terminal width](https://github.com/agentic-os-org/ANOLISA/pull/16757) | 0 | 0 | Open contribution |
-| [Live queries](https://github.com/parse-community/parse-server/issues/9086) | 13 | 13 | Priced task and a linked patch |
+| [Live queries](https://github.com/parse-community/parse-server/issues/9086) | 13 | 13 | Priced task, a linked patch and [program suspension](https://github.com/parse-community/Governance/blob/main/BOUNTY.md) |
 | [Resumable crawling](https://github.com/firecrawl/firecrawl/issues/6688) | 3 | 3 | Proposal with possible overlap |
 | [Application challenge](https://github.com/SalamLang/Salam/issues/1713) | 42 | 42 | Posting in AUD |
 | [Visualization task](https://github.com/CloudWise-OpenSource/FlyFishComponents/issues/7) | 9 | 9 | Closed thread |
 | Total | 674 | 673 | Inline reviews counted separately |
 
 “Filtered” counts routine discussion comments left out of the action list. An entry or claim can be retained, and a handle's ordinary replies can be recognized separately. The numbers describe one snapshot, with no claim of reviewer agreement or complete detection. A fresh check may differ immediately.
+
+A dated advisory list currently covers the Parse Server bounty suspension. It links to the [reviewed notice](https://github.com/parse-community/Governance/blob/4966eb37e56ca4ba19278e0a94e38a568330a673/BOUNTY.md) and the live governance page. It prevents automatic discovery from treating that repository as a new lead. Review the latest policy for reopenings. Other repositories can also have relevant rules outside an issue. Absence of an alert cannot establish active funding.
 
 An owner, member or collaborator can supply a project-associated quote. A priced project label is another such signal. Association alone cannot prove authority to pay. Dollar signs without a currency marker default to USD. A bare ¥ is marked JPY/CNY. Ranges, ambiguous wording, edited comments, code blocks, secondary sources and conversion rates warrant manual review. Watch for price changes and funding approval at the source. The desk never computes a total balance.
 

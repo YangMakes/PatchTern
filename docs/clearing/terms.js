@@ -1,3 +1,4 @@
+import { advisory } from '../core/program.js'
 import { categories, partner } from '../core/assistant.js'
 import { classify } from '../core/decision.js'
 import { decode } from '../core/import.js'
@@ -35,6 +36,11 @@ function present(item) {
   $('verdict').textContent = verdict.headline
   $('action').textContent = explain
   if (c.coverage === 'partial') list.push('Complete the missing evidence before taking action.')
+  const policy = advisory(item)
+  if (policy)
+    list.push(
+      'A project-wide notice reported a suspension on the date checked. Verify current funding first.',
+    )
   if (item.cancelled) list.push('Check the latest project notice for a reopening.')
   if (c.status === 'merged') list.push('Keep the commit ID and check the program submission process.')
   if (c.status === 'closed') list.push('Look for a live replacement before undertaking work.')
@@ -54,7 +60,7 @@ function present(item) {
   )
   $('snippet').textContent = JSON.stringify(c, null, 2)
   $('status-copy').textContent = ''
-  $('evidence').href = source(item.ref, item.kind, item.offer?.anchor || verdict.anchor)
+  $('evidence').href = policy?.url || source(item.ref, item.kind, item.offer?.anchor || verdict.anchor)
   $('evidence').hidden = false
 }
 async function load() {

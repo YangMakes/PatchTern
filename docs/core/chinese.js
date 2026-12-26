@@ -1,3 +1,4 @@
+import { advisory } from './program.js'
 import { amountText } from './references.js'
 import { classify } from './decision.js'
 
@@ -8,6 +9,7 @@ const offerNames = {
   proposal: '未经确认的报价',
 }
 const actions = {
+  'Check the funding pause': '项目方在单独公告中暂停了悬赏。请核对最新政策，确认恢复后再开始。',
   'Check the result': '请查看项目方提到你的结果公告，提及账号还不能证明获奖。',
   'Read the project reply': '项目方给了反馈，打开原文核对具体要求。',
   'Check a direct mention': '有其他贡献者提到你，需另行确认其是否有权承诺报酬。',
@@ -57,7 +59,12 @@ export function chinese(tag, hits, stats, point) {
                 (row) =>
                   row.ref +
                   ' → ' +
-                  (row.offer ? offerNames[row.offer.type] + ' ' + amountText(row.offer) : '无公开报价'),
+                  (row.offer
+                    ? offerNames[row.offer.type] +
+                      ' ' +
+                      amountText(row.offer) +
+                      (advisory(row) ? '（有暂停公告，需复查）' : '')
+                    : '无公开报价'),
               )
               .join('\n')
           : '这些记录没有明确报价。') +

@@ -1,3 +1,4 @@
+import { advisory } from './program.js'
 import { answer } from './desk.js'
 import { classify, facts } from './decision.js'
 import { Engine } from '../runtime/engine.js'
@@ -24,7 +25,7 @@ export function categories(row) {
     coverage: row.partial.length ? 'partial' : 'complete',
     overlap: Boolean(f.work || f.interest || f.draft || row.assignment === 'other'),
     participation: row.submitted ? 'entry' : row.mine && row.kind === 'pr' ? 'own patch' : 'unknown',
-    program: row.cancelled ? 'check suspension' : 'no suspension detected',
+    program: row.cancelled || advisory(row) ? 'check suspension' : 'no suspension detected',
   }
 }
 

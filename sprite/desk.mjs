@@ -191,6 +191,7 @@ async function main() {
       console.log('\n' + BUCKET[b.bucket].toUpperCase() + '   ' + b.ref + '   ' + b.money)
       console.log(b.headline + ' · ' + b.next)
       console.log(b.source)
+      if (b.program) console.log('Recheck funding · ' + b.program.url)
       if (b.gaps.length) console.log('Incomplete: ' + b.gaps.join(', '))
       if (b.difference) console.log('Change: ' + b.difference)
     }

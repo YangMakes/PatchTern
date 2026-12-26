@@ -1,3 +1,4 @@
+import { advisory } from './program.js'
 import { parseRef, login, isDate } from './references.js'
 import { inspectIssue, role, visible, readOffer } from './evidence.js'
 
@@ -112,7 +113,7 @@ export function shortlist(response, who, limit, now) {
       continue
     }
     const snapshot = inspectIssue(row, { ref, who, now })
-    if (snapshot.cancelled) {
+    if (snapshot.cancelled || advisory(snapshot)) {
       stats.excluded++
       continue
     }

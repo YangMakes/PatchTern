@@ -205,6 +205,17 @@ function renderLetter() {
   toggle.setAttribute('aria-expanded', 'false')
   const actions = el('div', 'actions', link(b.source, cta, 'solid', true), toggle)
   proof.replaceChildren(badge, cover, why, terms)
+  if (b.program)
+    proof.append(
+      el(
+        'p',
+        'promo',
+        'Funding alert · ',
+        link(b.program.url, 'Check current program status'),
+        ' · ',
+        link(b.program.atReview, 'Dated notice'),
+      ),
+    )
   if (b.gaps.length)
     proof.append(el('p', 'promo', 'Missing coverage · ' + b.gaps.map((k) => STREAM[k]).join(', ')))
   proof.append(actions, details)

@@ -54,14 +54,12 @@ export function inspect(row) {
     ...b,
     issue: source(row.ref, row.kind),
     quotedAt: row.offer ? source(row.ref, row.kind, row.offer.anchor) : null,
-    signals: row.signals
-      .slice(0, 8)
-      .map((s) => ({
-        signal: SIGNAL[s.kind],
-        type: s.by,
-        when: s.at,
-        url: source(row.ref, row.kind, s.anchor),
-      })),
+    signals: row.signals.slice(0, 8).map((s) => ({
+      signal: SIGNAL[s.kind],
+      type: s.by,
+      when: s.at,
+      url: source(row.ref, row.kind, s.anchor),
+    })),
   }
 }
 
